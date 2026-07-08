@@ -67,6 +67,7 @@ public class Account {
    }
 
   public void deposit(double amount) {
+ 
     if (amount > 0) {
        balance += amount;
        active = true;
@@ -74,6 +75,17 @@ public class Account {
 }
 
  public void transfer(Account receiver, double amount) {
+
+ if (!active) {
+        System.out.println("Your account is deactivated.");
+        return;
+    }
+
+    if (!receiver.active) {
+        System.out.println("Receiver account is deactivated.");
+        return;
+    }
+
    if(amount > 0 && amount <= balance) {
       balance -= amount;
       receiver.deposit(amount);
